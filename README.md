@@ -11,7 +11,7 @@ Este programa funciona como un registro interactivo de los jugadores que integra
 
 ## SICT0302: Toma Decisiones
 #### Selección de Estructuras de Datos
-Utilizo un vector para almacenar el catálogo general de objetos de tipo Jugador. Esta estructura es adecuada porque permite acceso directo a cualquier posición en tiempo O(1), lo cual es necesario para dividir y mezclar los elementos durante el MergeSort, así como recorrer el plantel para filtros y estadísticas.
+Utilizo un vector para almacenar el catálogo general de objetos de tipo Jugador. Esta estructura es adecuada porque permite acceso directo a cualquier posición en tiempo O(1) con index, lo cual es necesario para dividir y mezclar los elementos durante el MergeSort, así como recorrer el plantel para filtros y estadísticas.
 
 Utilizo una Lista Doblemente Ligada para guardar la alineación titular, porque permite insertar jugadores al final en tiempo O(1) usando el puntero tail, eliminar elementos dinámicamente y recorrer la rotación de titulares hacia adelante y hacia atrás con los punteros next y previous.
 
@@ -27,7 +27,7 @@ El algoritmo MergeSort (ordenar_por_remate, merge_sort y mezclar) tiene una comp
 #### Complejidad de las Estructuras de Datos:
 - Vector (roster):
   - Acceso por índice: O(1).
-  - Inserción al final (push_back): O(1) amortizado y O(n) en el peor caso cuando redimensiona memoria.
+  - Inserción al final (push_back): O(1) y O(n) en el peor caso cuando redimensiona memoria.
   - Recorridos completos (mostrar_roster, mostrar_resumen_jugadores): O(n).
 
 - Lista Doblemente Ligada (Titulares):
@@ -67,12 +67,12 @@ El algoritmo MergeSort (ordenar_por_remate, merge_sort y mezclar) tiene una comp
 Utilizo un programa computacional interactivo con validaciones de entrada para facilitar el registro estadístico de atletas y apoyar la toma de decisiones tácticas en un equipo de voleibol. Las validaciones evitan errores comunes del usuario como ingresar letras en campos numéricos, registrar IDs repetidos, escribir posiciones inexistentes o introducir alcances de remate menores al de bloqueo, haciendo la herramienta útil y confiable para un entorno deportivo real.
 
 ## Instrucciones:
-El programa corre en terminal, esta echo con c++
+El programa corre en terminal, esta hecho con c++
 
 - Descargar archivos
 - Abrir terminal
 - Moverse al directorio de la carpeta con cd en donde estan los archivos
-- Usar g++ Main.cpp -o main y despues .\/main.exe
+- Usar g++ main.cpp -o main y despues .\/main.exe
 - Cerrar programa
 
 ## Uso de IA
