@@ -53,9 +53,9 @@ class NodoBST {
         }
 
         // Buscar por ID en el BST, Promedio: O(log n), Peor caso: O(n)
-        NodoBST* find(int id_buscado) {
-            if (id_buscado == value.get_id()) {
-                return this;
+    NodoBST* find(int id_buscado) {
+        if (id_buscado == value.get_id()) {
+                            return this;
             } else if (id_buscado < value.get_id()) {
                 if (left != 0) {
                     return left->find(id_buscado);
@@ -68,7 +68,8 @@ class NodoBST {
             return 0;
         }
 
-        // Obtener predecesor (mayor del subarbol izquierdo), Promedio: O(log n), Peor caso: O(n)
+// Obtener predecesor (mayor del subarbol izquierdo)
+// Promedio: O(log n), Peor caso: O(n)
         NodoBST* predecesor() {
             NodoBST *le = left;
 
@@ -89,19 +90,18 @@ class NodoBST {
             return child;
         }
 
-        // Eliminar nodo por ID, Promedio: O(log n), Peor caso: O(n)
-        void remove(int id_borrar) {
-            NodoBST *succ, *old;
-
-            if (id_borrar < value.get_id()) {
-                if (left != 0) {
-                    if (left->value.get_id() == id_borrar) {
-                        old = left;
-                        if (old->left != 0 && old->right != 0) {
-                            succ = old->predecesor();
-                            succ->left = old->left;
-                            succ->right = old->right;
-                            left = succ;
+ // Eliminar nodo por ID, Promedio: O(log n), Peor caso: O(n)
+void remove(int id_borrar) {
+  NodoBST *succ, *old;
+ if (id_borrar < value.get_id()) {
+     if (left != 0) {
+          if (left->value.get_id() == id_borrar) {
+             old = left;
+          if (old->left != 0 && old->right != 0) {
+                succ = old->predecesor();
+                succ->left = old->left;
+                succ->right = old->right;
+                        left = succ;
                         } else if (old->left != 0) {
                             left = old->left;
                         } else {
@@ -148,7 +148,8 @@ class NodoBST {
             }
         }
 
-        // Recorrido Inorder (despliega jugadores ordenados por ID) -> Complejidad Temporal: O(n)
+        // Recorrido Inorder (despliega jugadores ordenados por ID) 
+        // Complejidad Temporal: O(n)
         void inorder() {
             if (left != 0) {
                 left->inorder();
@@ -159,7 +160,8 @@ class NodoBST {
             }
         }
 
-        // Guardar recorrido Inorder en archivo txt -> Complejidad Temporal: O(n)
+        // Guardar recorrido Inorder en archivo txt 
+        //Complejidad Temporal: O(n)
         void guardar_inorder(ofstream &archivo) {
             if (left != 0) {
                 left->guardar_inorder(archivo);
@@ -292,14 +294,16 @@ void Equipo::set_categoria(string cat) {
     categoria = cat;
 }
 
-// Registrar jugador en vector O(1) amortizado y en BST O(log n) promedio / O(n) peor caso
+// Registrar jugador en vector O(1)
+// en BST O(log n) promedio / O(n) peor caso
 void Equipo::registrar_jugador(Jugador nuevo) {
     roster.push_back(nuevo);
     insertar_bst(nuevo);
 }
 
 // Cargar jugadores desde archivo txt hacia el vector y el BST
-// Complejidad Temporal: O(n log n) promedio al insertar n nodos en el BST, O(n^2) peor caso
+// Complejidad Temporal: O(n log n) promedio al insertar n nodos en el BST
+// O(n^2) peor caso
 void Equipo::cargar_desde_txt(string ruta) {
     ifstream archivo(ruta);
     if (!archivo.is_open()) {
@@ -312,20 +316,22 @@ void Equipo::cargar_desde_txt(string ruta) {
     int id, block, spike, pts, err;
     string name, pos;
 
-    while (archivo >> id >> name >> pos >> block >> spike >> pts >> err) {
-        Jugador nuevo(id, name, pos, block, spike, pts, err);
-        roster.push_back(nuevo);
-        insertar_bst(nuevo);
+ while (archivo >> id >> name >> pos >> block >> spike >> pts >> err) {
+    Jugador nuevo(id, name, pos, block, spike, pts, err);
+    roster.push_back(nuevo);
+    insertar_bst(nuevo);
     }
     archivo.close();
-    cout << "\nDatos cargados con exito desde " << ruta << " (" << roster.size() << " jugadores)." << endl;
+    cout << "\nDatos cargados con exito desde " << ruta 
+    << " (" << roster.size() << " jugadores)." << endl;
 }
 
 // Guardar el vector roster en archivo txt, Complejidad Temporal: O(n)
 void Equipo::guardar_en_txt(string ruta) {
     ofstream archivo(ruta);
     if (!archivo.is_open()) {
-        cout << "\nError al abrir archivo para guardar." << endl;
+        cout << "\nError al abrir archivo para guardar." 
+        << endl;
         return;
     }
 
@@ -339,26 +345,32 @@ void Equipo::guardar_en_txt(string ruta) {
                 << roster[i].get_errores() << "\n";
     }
     archivo.close();
-    cout << "\nDatos del roster guardados correctamente en " << ruta << endl;
+    cout << "\nDatos del roster guardados correctamente en " 
+    << ruta << endl;
 }
 
-// Guardar datos de la Lista Doblemente Ligada y del BST (inorder) en un archivo de reporte
+// Guardar datos de la Lista Doblemente Ligada 
+// BST (inorder) en un archivo de reporte
 // Complejidad Temporal: O(n)
 void Equipo::guardar_reporte_txt(string ruta) {
     ofstream archivo(ruta);
     if (!archivo.is_open()) {
-        cout << "\nError al crear el archivo de reporte " << ruta << endl;
+        cout << "\nError al crear el archivo de reporte " 
+        << ruta << endl;
         return;
     }
 
-    archivo << "REPORTE DEL EQUIPO: " << nombre << " (" << categoria << ")\n";
+    archivo << "REPORTE DEL EQUIPO: " << nombre 
+    << " (" << categoria << ")\n";
     archivo << "----------------------\n";
     archivo << "ALINEACION TITULAR (Lista Doblemente Ligada):\n";
     if (titulares_empty()) {
         archivo << "Sin titulares asignados.\n";
     } else {
-        archivo << "Rotacion Forward:  " << titulares_forward() << "\n";
-        archivo << "Rotacion Backward: " << titulares_backward() << "\n";
+        archivo << "Rotacion Forward:  " << titulares_forward() 
+        << "\n";
+        archivo << "Rotacion Backward: " << titulares_backward() 
+        << "\n";
     }
 
     archivo << "\nCATALOGO ORDENADO POR ID (Recorrido Inorder del BST):\n";
@@ -370,7 +382,8 @@ void Equipo::guardar_reporte_txt(string ruta) {
     }
 
     archivo.close();
-    cout << "\nReporte de estructuras guardado correctamente en " << ruta << endl;
+    cout << "\nReporte de estructuras guardado correctamente en " 
+    << ruta << endl;
 }
 
 // Calcular promedio de altura de bloqueo, Complejidad Temporal: O(n)
@@ -501,7 +514,8 @@ int Equipo::busqueda_binaria_rec(int inicio, int fin, int id_buscado) {
     }
 }
 
-// Ordena por ID O(n log n) y luego ejecuta busqueda binaria O(log n), Total: O(n log n)
+// Ordena por ID O(n log n) y luego ejecuta busqueda binaria O(log n)
+//Total: O(n log n)
 int Equipo::buscar_por_id(int id_buscado) {
     if (!roster.empty()) {
         merge_sort_id(0, roster.size() - 1);
@@ -518,7 +532,8 @@ void Equipo::mostrar_jugador_en(int pos) {
 
 // Busqueda secuencial por posicion, Complejidad Temporal: O(n)
 void Equipo::filtrar_por_posicion(string pos_buscada) {
-    cout << "\n--- Jugadores en la posicion: " << pos_buscada << " ---" << endl;
+    cout << "\n--- Jugadores en la posicion: " << pos_buscada 
+    << " ---" << endl;
     int encontrados = 0;
     for (size_t i = 0; i < roster.size(); i++) {
         if (roster[i].get_posicion() == pos_buscada) {
@@ -611,7 +626,8 @@ int Equipo::buscar_titular(string val) const {
     return -1;
 }
 
-// Eliminar elemento por indice  O(1) en extremos, O(n) en posicion intermedia
+// Eliminar elemento por indice  O(1) en extremos
+// O(n) en posicion intermedia
 void Equipo::eliminar_titular_en(int index) {
     if (index < 0 || index >= size_titulares) {
         return;
@@ -682,7 +698,8 @@ string Equipo::titulares_backward() const {
     return aux.str();
 }
 
-// Agregar titular buscando primero en el BST O(log n) promedio y revisando duplicados O(n), Total: O(n)
+// Agregar titular buscando primero en el BST O(log n) 
+// promedio y revisando duplicados O(n), Total: O(n)
 void Equipo::agregar_titular_por_id(int id_buscado) {
     if (bst_empty()) {
         cout << "\nNo hay jugadores cargados en el sistema." << endl;
@@ -691,39 +708,47 @@ void Equipo::agregar_titular_por_id(int id_buscado) {
 
     NodoBST *encontrado = root_bst->find(id_buscado);
     if (encontrado == 0) {
-        cout << "\nNo existe ningun jugador con el ID " << id_buscado << "." << endl;
+        cout << "\nNo existe ningun jugador con el ID " 
+        << id_buscado << "." << endl;
         return;
     }
 
     string nombre_jug = encontrado->value.get_nombre();
     if (buscar_titular(nombre_jug) != -1) {
-        cout << "\nEl jugador " << nombre_jug << " ya esta en la lista de titulares." << endl;
+        cout << "\nEl jugador " << nombre_jug 
+        << " ya esta en la lista de titulares." << endl;
         return;
     }
 
     insertar_titular(nombre_jug);
-    cout << "\nJugador " << nombre_jug << " agregado a la lista de titulares." << endl;
+    cout << "\nJugador " << nombre_jug 
+    << " agregado a la lista de titulares." << endl;
 }
 
 // Quitar titular por nombre, Buscar O(n) y Eliminar O(n), Total: O(n)
 void Equipo::quitar_titular(string nombre_jug) {
     int index = buscar_titular(nombre_jug);
     if (index == -1) {
-        cout << "\nEl jugador " << nombre_jug << " no se encuentra en la lista de titulares." << endl;
+        cout << "\nEl jugador " << nombre_jug 
+        << " no se encuentra en la lista de titulares." << endl;
     } else {
         eliminar_titular_en(index);
-        cout << "\nJugador " << nombre_jug << " eliminado de la lista de titulares." << endl;
+        cout << "\nJugador " << nombre_jug 
+        << " eliminado de la lista de titulares." << endl;
     }
 }
 
 // Mostrar lista de titulares en ambos sentidos O(n)
 void Equipo::mostrar_titulares() {
-    cout << "\n--- ALINEACION TITULAR (Lista Doblemente Ligada) ---" << endl;
+    cout << "\n--- ALINEACION TITULAR (Lista Doblemente Ligada) ---" 
+    << endl;
     if (titulares_empty()) {
         cout << "La lista de titulares esta vacia." << endl;
     } else {
-        cout << "Orden de rotacion (Forward):  " << titulares_forward() << endl;
-        cout << "Orden inverso (Backward):     " << titulares_backward() << endl;
+        cout << "Orden de rotacion (Forward):  " 
+        << titulares_forward() << endl;
+        cout << "Orden inverso (Backward):     " 
+        << titulares_backward() << endl;
     }
 }
 
@@ -756,7 +781,9 @@ void Equipo::insertar_bst(Jugador nuevo) {
     }
 }
 
-// Validar si un ID ya existe en el BST, Promedio: O(log n), Peor caso: O(n)
+// Validar si un ID ya existe en el BST
+// Promedio: O(log n), Peor caso: O(n)
+
 bool Equipo::existe_id_bst(int id_buscado) {
     if (root_bst != 0) {
         return (root_bst->find(id_buscado) != 0);
@@ -764,7 +791,9 @@ bool Equipo::existe_id_bst(int id_buscado) {
     return false;
 }
 
-// Buscar y mostrar jugador directamente desde el BST, Promedio: O(log n), Peor caso: O(n)
+// Buscar y mostrar jugador directamente desde el BST 
+// Promedio: O(log n), Peor caso: O(n)
+
 void Equipo::buscar_en_bst(int id_buscado) {
     if (bst_empty()) {
         cout << "\nEl arbol de jugadores esta vacio." << endl;
@@ -776,7 +805,8 @@ void Equipo::buscar_en_bst(int id_buscado) {
         cout << "\n--- Jugador encontrado en el BST ---" << endl;
         encontrado->value.mostrar_info_completa();
     } else {
-        cout << "\nNo se encontro ningun jugador con el ID " << id_buscado << " en el BST." << endl;
+        cout << "\nNo se encontro ningun jugador con el ID " 
+        << id_buscado << " en el BST." << endl;
     }
 }
 
@@ -788,7 +818,8 @@ void Equipo::eliminar_de_bst(int id_borrar) {
     }
 
     if (root_bst->find(id_borrar) == 0) {
-        cout << "\nNo existe un jugador con el ID " << id_borrar << " en el BST." << endl;
+        cout << "\nNo existe un jugador con el ID " 
+        << id_borrar << " en el BST." << endl;
         return;
     }
 
