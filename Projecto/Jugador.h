@@ -55,7 +55,8 @@ Jugador::Jugador() {
 }
 
 // Constructor con parametros, Complejidad Temporal: O(1)
-Jugador::Jugador(int code, string name, string pos, int block, int spike, int pts, int err) {
+Jugador::Jugador(int code, string name, string pos, 
+                     int block, int spike, int pts, int err) {
     id = code;
     nombre = name;
     posicion = pos;
@@ -135,24 +136,28 @@ void Jugador::set_errores(int err) {
     errores = err;
 }
 
-// Calcula los puntos netos de ataque (operacion directa), Complejidad Temporal: O(1)
+// Calcula los puntos netos de ataque (operacion directa)
+// Complejidad Temporal: O(1)
 int Jugador::calcular_efectividad() {
     return ataques - errores;
 }
 
-// Despliega todos los atributos y la efectividad del jugador, Complejidad Temporal: O(1)
+// Despliega todos los atributos y la efectividad del jugador
+// Complejidad Temporal: O(1)
 void Jugador::mostrar_info_completa() {
     cout << "\nID: " << id << endl;
     cout << "Nombre: " << nombre << endl;
     cout << "Posicion: " << posicion << endl;
     cout << "Alcance Bloqueo: " << bloqueo << " cm" << endl;
     cout << "Alcance Remate: " << remate << " cm" << endl;
-    cout << "Efectividad Ataque: " << calcular_efectividad() << " pts netos" << endl;
+    cout << "Efectividad Ataque: " << calcular_efectividad() 
+    << " pts netos" << endl;
 }
 
 // Despliega un resumen breve del jugador, Complejidad Temporal: O(1)
 void Jugador::mostrar_resumen() {
-    cout << "\n" << nombre << " (" << posicion << ") - Remate: " << remate 
+    cout << "\n" << nombre << " (" << posicion << ") - Remate: " 
+    << remate 
          << " cm | Bloqueo: " << bloqueo << " cm" << endl;
 }
 
