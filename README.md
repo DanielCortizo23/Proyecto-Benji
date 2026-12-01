@@ -55,7 +55,7 @@ El algoritmo MergeSort (ordenar_por_remate, merge_sort y mezclar) tiene una comp
 - Lectura de archivo (cargar_desde_txt): O(n log n) promedio y O(n^2) en el peor caso teórico, porque lee los n registros del archivo txt y los inserta uno por uno en el vector y en el BST.
 - Escritura de archivos (guardar_en_txt y guardar_reporte_txt): O(n), recorre los n jugadores del vector, la lista doblemente ligada y el BST en inorder para escribirlos en los archivos txt.
 - Validaciones de entrada en main (leer_entero, leer_posicion_valida, leer_nombre_valido): O(1) por intento para números y posiciones, y O(k) para el nombre donde k es su cantidad de caracteres.
-- Menú interactivo en main: O(m * n log n) en caso promedio, donde m es la cantidad de operaciones que realice el usuario antes de salir.
+- Menú interactivo en main: O(n log n) en caso promedio, donde m es la cantidad de operaciones que realice el usuario antes de salir.
 - Complejidad Final del Programa: O(n log n) en caso promedio por operación principal, determinada por el ordenamiento MergeSort y la carga inicial de los n registros al BST (siendo O(n^2) únicamente en el peor caso teórico de cargar datos estrictamente ordenados en el BST).
 
 ## SICT0303: Implementa acciones científicas
