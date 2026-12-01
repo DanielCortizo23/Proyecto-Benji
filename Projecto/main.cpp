@@ -48,7 +48,8 @@ string leer_posicion_valida() {
 string leer_nombre_valido() {
     string name;
     while (true) {
-        cout << "Ingresa Nombre (Juan_Perez): ";
+        cout << "Ingresa Nombre" 
+        << " con guion bajo (ej, Juan_Perez): ";
         cin >> name;
         bool tiene_letra = false;
         for (size_t i = 0; i < name.size(); i++) {
@@ -68,7 +69,7 @@ string leer_nombre_valido() {
 int main() {
     Equipo miEquipo("Borregos Voleibol", "Universitaria");
 
-    // Carga inicial desde archivo txt hacia el vector y el BST
+        // Carga inicial desde archivo txt hacia el vector y el BST
     miEquipo.cargar_desde_txt("jugadores.txt");
 
     int opcion = 0;
@@ -76,18 +77,18 @@ int main() {
     while (opcion != 12) {
         cout << "\n" << endl;
         cout << "            SISTEMA DE GESTION DE VOLEIBOL" << endl;
-        cout << "--------------------------------------------------------" 
+        cout << "-----------------------------------------------------"
         << endl;
-        cout << "1.  Mostrar roster completo (Vector)" << endl;
-        cout << "2.  Ordenar por alcance de remate (Merge Sort)" 
+        cout << "1.  Mostrar roster completo " << endl;
+        cout << "2.  Ordenar por alcance de remate " 
         << endl;
         cout << "3.  Buscar jugador por ID (Arbol BST)" << endl;
-        cout << "4.  Mostrar jugadores ordenados por ID (BST Inorder)"
-         << endl;
+        cout << "4.  Mostrar jugadores ordenados por ID "
+        << endl;
         cout << "5.  Filtrar por posicion (Busqueda Secuencial)" 
         << endl;
         cout << "6.  Ver promedio de altura de bloqueo" << endl;
-        cout << "7.  Agregar jugador a titulares por ID (Lista Doblemente Ligada)" 
+        cout << "7.  Agregar jugador a titulares por ID "
         << endl;
         cout << "8.  Quitar jugador de titulares por nombre" << endl;
         cout << "9.  Mostrar titulares en orden normal e inverso" 
@@ -104,11 +105,13 @@ int main() {
         }
         else if (opcion == 2) {
             miEquipo.ordenar_por_remate();
-            cout << "\n--- Roster ordenado por alcance de remate (Mayor a Menor) ---" << endl;
+            cout << "\n--- Roster ordenado por alcance de remate" 
+            << "(Mayor a Menor) ---" << endl;
             miEquipo.mostrar_resumen_jugadores();
         }
         else if (opcion == 3) {
-            int id_bst = leer_entero("Ingresa el ID del jugador a consultar en el BST (1-9999): ", 1, 9999);
+            string texto = "Ingresa el ID del jugador (1-9999): ";
+            int id_bst = leer_entero(texto, 1, 9999);
             miEquipo.buscar_en_bst(id_bst);
         }
         else if (opcion == 4) {
@@ -124,7 +127,8 @@ int main() {
                  << endl;
         }
         else if (opcion == 7) {
-            int id_titular = leer_entero("Ingresa el ID del jugador para agregar a titulares (1-9999): ", 1, 9999);
+            string texto2 = "Ingresa el ID del jugador (1-9999): ";
+            int id_titular = leer_entero(texto2, 1, 9999);
             miEquipo.agregar_titular_por_id(id_titular);
         }
         else if (opcion == 8) {
@@ -138,19 +142,25 @@ int main() {
             cout << "\n--- REGISTRO DE NUEVO JUGADOR ---" << endl;
             int id = leer_entero("Ingresa ID (1-9999): ", 1, 9999);
             while (miEquipo.existe_id_bst(id)) {
-                cout << "Error: El ID " << id << " ya esta registrado. Intenta con otro." 
+                cout << "Error: El ID " << id 
+                << " ya esta registrado. Intenta con otro." 
                 << endl;
                 id = leer_entero("Ingresa ID (1-9999): ", 1, 9999);
             }
 
             string name = leer_nombre_valido();
             string pos = leer_posicion_valida();
-            int block = leer_entero("Ingresa alcance de bloqueo en cm (180-400): ", 180, 400);
-            int spike = leer_entero("Ingresa alcance de remate en cm (debe ser >= bloqueo, max 420): ", block, 420);
-            int pts = leer_entero("Ingresa puntos de ataque (0-5000): ", 0, 5000);
-            int err = leer_entero("Ingresa errores cometidos (0-2000): ", 0, 2000);
+            string texto3 = "Ingresa alcance de bloqueo/cm(180-400): ";
+            string texto4 = "Ingresa alcance de remate (>= bloqueo/max/420): ";
+            string texto5 = "Ingresa puntos de ataque (0-5000): ";
+            string texto6 = "Ingresa errores cometidos (0-2000): ";
+            int block = leer_entero(texto3, 180, 400);
+            int spike = leer_entero(texto4, block, 420);
+            int pts = leer_entero(texto5, 0, 5000);
+            int err = leer_entero(texto6, 0, 2000);
 
-            miEquipo.registrar_jugador(Jugador(id, name, pos, block, spike, pts, err));
+            miEquipo.registrar_jugador(Jugador(id, name, pos, 
+                block, spike, pts, err));
             miEquipo.guardar_en_txt("jugadores.txt");
         }
         else if (opcion == 11) {
