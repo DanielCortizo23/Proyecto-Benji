@@ -5,19 +5,22 @@
 
 using namespace std;
 
-// Validacion de entrada para numeros enteros dentro de un rango, O(1) por intento
+// Validacion de entrada para numeros enteros dentro de un rango
+// O(1) por intento
 int leer_entero(string mensaje, int min_val, int max_val) {
     int valor;
     while (true) {
-        cout << mensaje;
-        if (cin >> valor) {
+    cout << mensaje;
+    if (cin >> valor) {
             if (valor >= min_val && valor <= max_val) {
                 return valor;
             } else {
-                cout << "Error: El valor debe estar entre " << min_val << " y " << max_val << "." << endl;
+                cout << "Error: El valor debe estar entre " 
+                << min_val << " y " << max_val << "." << endl;
             }
         } else {
-            cout << "Error: Debes ingresar un numero entero valido." << endl;
+            cout << "Error: Debes ingresar un numero entero valido." 
+            << endl;
             cin.clear();
             cin.ignore(10000, '\n');
         }
@@ -28,25 +31,29 @@ int leer_entero(string mensaje, int min_val, int max_val) {
 string leer_posicion_valida() {
     string pos;
     while (true) {
-        cout << "Ingresa Posicion (Central, Libero, Colocador, Opuesto, Banda): ";
+    cout << "Mete Posicion (Central/Libero/Colocador/Opuesto/Banda): ";
         cin >> pos;
-        if (pos == "Central" || pos == "Libero" || pos == "Colocador" || pos == "Opuesto" || pos == "Banda") {
+        if (pos == "Central" || pos == "Libero" || pos == "Colocador"
+             || pos == "Opuesto" || pos == "Banda") {
             return pos;
         } else {
-            cout << "Error: Posicion no valida. Respeta mayuscula inicial (ej. Central)." << endl;
+            cout << "Error: No valida. Respeta mayuscula, (Central)." 
+            << endl;
         }
     }
 }
 
-// Validacion de nombre (evita que sea solo numeros) O(k) donde k es longitud del nombre
+// Validacion de nombre (evita que sea solo numeros) 
+// O(k) donde k es longitud del nombre
 string leer_nombre_valido() {
     string name;
     while (true) {
-        cout << "Ingresa Nombre (usa guion bajo sin espacios, ej. Juan_Perez): ";
+        cout << "Ingresa Nombre (Juan_Perez): ";
         cin >> name;
         bool tiene_letra = false;
         for (size_t i = 0; i < name.size(); i++) {
-            if ((name[i] >= 'A' && name[i] <= 'Z') || (name[i] >= 'a' && name[i] <= 'z')) {
+            if ((name[i] >= 'A' && name[i] <= 'Z') 
+            || (name[i] >= 'a' && name[i] <= 'z')) {
                 tiene_letra = true;
             }
         }
@@ -69,18 +76,25 @@ int main() {
     while (opcion != 12) {
         cout << "\n" << endl;
         cout << "            SISTEMA DE GESTION DE VOLEIBOL" << endl;
-        cout << "--------------------------------------------------------" << endl;
+        cout << "--------------------------------------------------------" 
+        << endl;
         cout << "1.  Mostrar roster completo (Vector)" << endl;
-        cout << "2.  Ordenar por alcance de remate (Merge Sort)" << endl;
+        cout << "2.  Ordenar por alcance de remate (Merge Sort)" 
+        << endl;
         cout << "3.  Buscar jugador por ID (Arbol BST)" << endl;
-        cout << "4.  Mostrar jugadores ordenados por ID (BST Inorder)" << endl;
-        cout << "5.  Filtrar por posicion (Busqueda Secuencial)" << endl;
+        cout << "4.  Mostrar jugadores ordenados por ID (BST Inorder)"
+         << endl;
+        cout << "5.  Filtrar por posicion (Busqueda Secuencial)" 
+        << endl;
         cout << "6.  Ver promedio de altura de bloqueo" << endl;
-        cout << "7.  Agregar jugador a titulares por ID (Lista Doblemente Ligada)" << endl;
+        cout << "7.  Agregar jugador a titulares por ID (Lista Doblemente Ligada)" 
+        << endl;
         cout << "8.  Quitar jugador de titulares por nombre" << endl;
-        cout << "9.  Mostrar titulares en orden normal e inverso" << endl;
+        cout << "9.  Mostrar titulares en orden normal e inverso" 
+        << endl;
         cout << "10. Registrar nuevo jugador y guardar en txt" << endl;
-        cout << "11. Exportar reporte de Titulares y BST a archivo txt" << endl;
+        cout << "11. Exportar reporte de Titulares y BST a archivo txt" 
+        << endl;
         cout << "12. Salir" << endl;
 
         opcion = leer_entero("Elige una opcion (1-12): ", 1, 12);
@@ -106,7 +120,8 @@ int main() {
         }
         else if (opcion == 6) {
             cout << "\nPromedio de altura de bloqueo del equipo: "
-                 << miEquipo.promedio_altura_bloqueo() << " cm" << endl;
+                 << miEquipo.promedio_altura_bloqueo() << " cm" 
+                 << endl;
         }
         else if (opcion == 7) {
             int id_titular = leer_entero("Ingresa el ID del jugador para agregar a titulares (1-9999): ", 1, 9999);
@@ -123,7 +138,8 @@ int main() {
             cout << "\n--- REGISTRO DE NUEVO JUGADOR ---" << endl;
             int id = leer_entero("Ingresa ID (1-9999): ", 1, 9999);
             while (miEquipo.existe_id_bst(id)) {
-                cout << "Error: El ID " << id << " ya esta registrado. Intenta con otro." << endl;
+                cout << "Error: El ID " << id << " ya esta registrado. Intenta con otro." 
+                << endl;
                 id = leer_entero("Ingresa ID (1-9999): ", 1, 9999);
             }
 
